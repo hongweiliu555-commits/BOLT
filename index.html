@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="BOLT helps a humanoid keep walking after a lower-body joint loses actuation. Explore the method and 120 hardware trials on the Unitree G1.">
 <title>BOLT · Fault-Tolerant Humanoid Locomotion</title>
-<link rel="icon" href="assets/hitsz.ico" type="image/x-icon">
+<link rel="icon" href="hitsz.ico" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
@@ -18,7 +18,7 @@
 </svg>
 <header><div class="wrap mast">
   <div class="brand">
-    <a class="campus" href="https://www.hitsz.edu.cn/" target="_blank" rel="noopener"><img src="assets/hitsz-logo.png" width="365" height="67" alt="Harbin Institute of Technology, Shenzhen"></a>
+    <a class="campus" href="https://www.hitsz.edu.cn/" target="_blank" rel="noopener"><img src="hitsz-logo.png" width="365" height="67" alt="Harbin Institute of Technology, Shenzhen"></a>
     <a class="logo" href="#top" aria-label="BOLT home">BOLT</a>
   </div>
   <nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#videos">Videos</a></nav>
@@ -50,11 +50,11 @@
   </div>
   <p class="contact"><sup>†</sup>Corresponding author: <a href="mailto:sunshilong@hit.edu.cn">sunshilong@hit.edu.cn</a></p>
   <div class="actions">
-   <a class="pill accent" href="assets/uphill.mp4" data-clip="uphill"><svg aria-hidden="true"><use href="#play"/></svg>Watch demos</a>
+   <a class="pill accent" href="uphill.mp4" data-clip="uphill"><svg aria-hidden="true"><use href="#play"/></svg>Watch demos</a>
   </div>
   <figure class="lead">
-   <a href="assets/uphill.mp4" data-clip="uphill" aria-label="Play the uphill demonstration">
-    <img src="assets/uphill.jpeg" width="1690" height="612" fetchpriority="high" alt="Six sequential positions of a Unitree G1 walking from a paved path up a grassy slope.">
+   <a href="uphill.mp4" data-clip="uphill" aria-label="Play the uphill demonstration">
+    <img src="uphill.jpeg" width="1690" height="612" fetchpriority="high" alt="Six sequential positions of a Unitree G1 walking from a paved path up a grassy slope.">
     <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
    </a>
    <figcaption>Unitree G1 walks uphill after losing actuation at the left ankle-roll joint. Six poses from one trial are shown in sequence.</figcaption>
@@ -70,7 +70,7 @@
   <h2>How BOLT works</h2>
   <p class="reading">A frozen policy maps depth images and proprioceptive history to joint commands. A recurrent estimator monitors how the robot responds to its commands. Once the same joint failure is confirmed over successive control steps, BOLT holds that identity for the rest of the trial and gradually applies the selected compensation.</p>
   <figure>
-   <a href="assets/framework.png" class="zoom" target="_blank" rel="noopener" aria-label="Open full-size BOLT architecture diagram"><img loading="lazy" src="assets/framework.png" width="1962" height="1458" alt="BOLT framework with a frozen perceptive policy, a modular FiLM expert bank and a causal GRU for online fault estimation and control."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+   <a href="framework.png" class="zoom" target="_blank" rel="noopener" aria-label="Open full-size BOLT architecture diagram"><img loading="lazy" src="framework.png" width="1962" height="1458" alt="BOLT framework with a frozen perceptive policy, a modular FiLM expert bank and a causal GRU for online fault estimation and control."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
    <figcaption>Each FiLM expert adjusts features inside the frozen policy. For left ankle-roll failure, the controller uses the nominal policy directly.</figcaption>
   </figure>
  </section>
@@ -83,7 +83,7 @@
    <div><b>81.7%</b><strong>Rough-terrain traversal</strong><span>49 of 60 trials · 4 cm obstacles</span></div>
   </div>
   <figure>
-   <a class="zoom" target="_blank" rel="noopener" href="assets/joints.jpg" aria-label="Open full-size photographs of all joint failures"><img loading="lazy" src="assets/joints.jpg" width="1944" height="612" alt="Flat-ground walking with 12 single-joint failures. Columns show hip pitch, hip roll, hip yaw, knee, ankle pitch and ankle roll."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+   <a class="zoom" target="_blank" rel="noopener" href="joints.jpg" aria-label="Open full-size photographs of all joint failures"><img loading="lazy" src="joints.jpg" width="1944" height="612" alt="Flat-ground walking with 12 single-joint failures. Columns show hip pitch, hip roll, hip yaw, knee, ankle pitch and ankle roll."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
    <figcaption>Flat-ground trials. The top row shows left-side failures and the bottom row shows right-side failures. Red circles mark the affected joints.</figcaption>
   </figure>
   <details class="reading">
@@ -102,16 +102,16 @@
   </details>
   <h3 id="videos">Outdoor demonstrations</h3>
   <p class="reading">The slope trials show a left ankle-roll failure. The stair trials show the pretrained backbone with all actuators working. These demonstrations are separate from the 120 scored trials.</p>
-  <div class="clips"><a href="assets/uphill.mp4" data-clip="uphill"><div><img loading="lazy" src="assets/uphill.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Uphill</strong><small>Left ankle-roll failure</small></a>
-<a href="assets/downhill.mp4" data-clip="downhill"><div><img loading="lazy" src="assets/downhill.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Downhill</strong><small>Left ankle-roll failure</small></a>
-<a href="assets/ascent.mp4" data-clip="ascent"><div><img loading="lazy" src="assets/ascent.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Stair ascent</strong><small>Nominal actuation</small></a>
-<a href="assets/descent.mp4" data-clip="descent"><div><img loading="lazy" src="assets/descent.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Stair descent</strong><small>Nominal actuation</small></a>
+  <div class="clips"><a href="uphill.mp4" data-clip="uphill"><div><img loading="lazy" src="uphill.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Uphill</strong><small>Left ankle-roll failure</small></a>
+<a href="downhill.mp4" data-clip="downhill"><div><img loading="lazy" src="downhill.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Downhill</strong><small>Left ankle-roll failure</small></a>
+<a href="ascent.mp4" data-clip="ascent"><div><img loading="lazy" src="ascent.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Stair ascent</strong><small>Nominal actuation</small></a>
+<a href="descent.mp4" data-clip="descent"><div><img loading="lazy" src="descent.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Stair descent</strong><small>Nominal actuation</small></a>
 </div>
  </section>
  <section class="wrap ruled">
   <h2>Terrain traversal in simulation</h2>
   <p class="reading">In Isaac Lab, we tested 12 joint failures on 17 terrain configurations. Each joint–terrain pair includes ten trials with a fault at initialization and ten with a fault during walking. The robot completed the terrain in 38.2% of 4,080 trials with a joint failure and 94.4% of 340 trials with intact actuators.</p>
-  <figure><a class="zoom" href="assets/terrains.jpg" target="_blank" rel="noopener" aria-label="Open the full terrain results"><img loading="lazy" src="assets/terrains.jpg" width="2268" height="1230" alt="Traversal rates for all 12 joint failures on uneven ground, slopes and stairs. Ankle roll retained a broad range of terrain capabilities."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+  <figure><a class="zoom" href="terrains.jpg" target="_blank" rel="noopener" aria-label="Open the full terrain results"><img loading="lazy" src="terrains.jpg" width="2268" height="1230" alt="Traversal rates for all 12 joint failures on uneven ground, slopes and stairs. Ankle roll retained a broad range of terrain capabilities."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
   <figcaption>Within each group, terrain difficulty increases from left to right. Roughness heights are 4, 6 and 8 cm, slopes are 10°, 15° and 20°, and stair heights are 9, 12, 15 and 18 cm.</figcaption></figure>
  </section>
 </main>
