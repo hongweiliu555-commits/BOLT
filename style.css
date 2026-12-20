@@ -142,16 +142,6 @@ video{background:#09101c;display:block;width:100%;aspect-ratio:16/9;max-height:6
 .author-row>*{white-space:nowrap}
 .byline sup{font-size:.63em;vertical-align:super;line-height:0;font-weight:400;margin-left:.13em}
 .byline a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
-.institutions{margin:auto;max-width:920px}
-.institutions summary{display:flex;justify-content:center;align-items:center;list-style:none;color:var(--muted);font-weight:400;font-size:16px;padding:2px 0;line-height:1.5}
-.institutions summary::-webkit-details-marker{display:none}
-.institutions summary span+span:before{content:"";border-left:1px solid #c7d1dc;margin:0 15px}
-.aff-toggle{font-size:14px;color:var(--blue);font-weight:600}
-.aff-toggle::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);vertical-align:4px;margin-left:8px}
-.institutions[open] .aff-toggle::after{transform:rotate(225deg);vertical-align:0}
-.institutions summary:hover .aff-toggle{text-decoration:underline;text-underline-offset:3px}
-.institutions ol{display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:40px;row-gap:10px;font-size:14px;line-height:1.48;text-align:left;color:#374a5d;background:#f5f8fc;padding:18px 20px 18px 40px;border-radius:10px;margin:13px 0}
-.institutions li::marker{color:var(--blue);font-weight:600}
 @media(max-width:920px){
  .brand{gap:13px}
  .campus img{width:214px}
@@ -160,17 +150,10 @@ video{background:#09101c;display:block;width:100%;aspect-ratio:16/9;max-height:6
  nav{gap:20px}
  .byline{font-size:20px}
  .author-row{gap:22px}
- .institutions summary{font-size:14px}
- .institutions summary span+span:before{margin:0 9px}
 }
 @media(max-width:760px){
  .mast{height:auto;gap:10px;padding:12px 0 10px;flex-direction:column}
  nav{gap:clamp(15px,6vw,32px);font-size:14px}
- .institutions summary{flex-direction:column}
- .institutions summary span+span:before{display:none}
- .aff-toggle{margin-top:4px}
- .institutions ol{display:block;padding:14px 14px 14px 32px}
- .institutions li+li{margin-top:6px}
  .hero{padding-top:26px}
 }
 @media(max-width:660px){
@@ -180,8 +163,28 @@ video{background:#09101c;display:block;width:100%;aspect-ratio:16/9;max-height:6
 }
 @media(max-width:380px){
  .byline{font-size:16px;column-gap:12px}
- .institutions summary{font-size:13px}
  .campus img{width:193px}
  .logo{font-size:19px}
  nav{font-size:13px}
 }
+
+.affiliations,.contact{font:17px/1.4 "Times New Roman",Times,serif;color:#253247}
+.affiliations span{display:block;text-wrap:balance}
+.affiliations span{display:inline;text-wrap:wrap}
+.affiliations span:nth-child(odd){margin-right:20px}
+.affiliations span:nth-child(even)::after{content:"\A";white-space:pre}
+.affiliations sup,.contact sup{font-size:.72em;line-height:0;margin-right:2px}
+.contact{margin-top:10px;color:var(--ink)}
+.contact a{font:15px Consolas,monospace;color:var(--blue)}
+.contact a:hover{text-decoration:underline}
+.actions{margin:17px auto 23px}
+@media(max-width:1050px){
+ .affiliations span:nth-child(even)::after{content:none}
+ .affiliations,.contact{font-size:15px}
+ .affiliations span:nth-child(n){display:block;margin:4px 0}
+ .contact a{font-size:14px}
+}
+@media(max-width:480px){.contact a{display:block;margin-top:4px}}
+
+.affiliations span:nth-child(-n+2){display:block;margin-inline:0;text-wrap:balance}
+.affiliations span:nth-child(2)::after{content:none}
