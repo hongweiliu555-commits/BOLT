@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BOLT helps a humanoid keep walking after a lower-body joint loses actuation. Explore the method and 120 hardware trials on the Unitree G1.">
+<title>BOLT · Fault-Tolerant Humanoid Locomotion</title>
+<link rel="icon" href="assets/hitsz.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4.8Q5 2 7.6 3.5l13 7.1q2.4 1.4 0 2.8l-13 7.1Q5 22 5 19.2Z"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header><div class="wrap mast">
+  <div class="brand">
+    <a class="campus" href="https://www.hitsz.edu.cn/" target="_blank" rel="noopener"><img src="assets/hitsz-logo.png" width="365" height="67" alt="Harbin Institute of Technology, Shenzhen"></a>
+    <a class="logo" href="#top" aria-label="BOLT home">BOLT</a>
+  </div>
+  <nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#videos">Videos</a></nav>
+</div></header>
+<main>
+ <div class="wrap hero">
+  <h1><span>BOLT:</span> Online <span style="color:inherit;white-space:nowrap">Fault-Tolerant</span> Perceptive Locomotion<br class="wide"> for Humanoids under Complete Actuator Loss</h1>
+  <div class="byline">
+   <div class="author-row">
+    <a href="https://scholar.google.com/citations?user=rxYLNKUAAAAJ" target="_blank" rel="noopener" title="Hongwei Liu on Google Scholar">Hongwei Liu<sup>1,*</sup></a>
+    <span>Zida Zhao<sup>1</sup></span>
+    <span>Haodong Huang<sup>1</sup></span>
+    <span>Peng Kang<sup>4,5,6</sup></span>
+   </div>
+   <div class="author-row">
+    <span>Lei Yan<sup>1,2,3</sup></span>
+    <span>Han Yuan<sup>1,2,3</sup></span>
+    <span>Wenfu Xu<sup>1,2,3</sup></span>
+    <span>Shilong Sun<sup>1,2,†</sup></span>
+   </div>
+  </div>
+  <details class="institutions">
+   <summary><span>Harbin Institute of Technology, Shenzhen</span><span>Jianghuai Advance Technology Center</span><span class="aff-toggle">Affiliations</span></summary>
+   <ol>
+    <li>School of Robotics and Advanced Manufacture, Harbin Institute of Technology, Shenzhen 518052, China</li>
+    <li>Guangdong Provincial Key Laboratory of Intelligent Morphing Mechanisms and Adaptive Robots, Shenzhen 518052, China</li>
+    <li>Guangdong Biomimetic Intelligent Unmanned System Engineering Technology Research Center, Shenzhen 518052, China</li>
+    <li>Jianghuai Advance Technology Center, China</li>
+    <li>Anhui Provincial Key Laboratory of Humanoid Robots, China</li>
+    <li>Anhui Provincial Industry Innovation Center of Humanoid Robots, China</li>
+   </ol>
+  </details>
+  <div class="actions">
+   <a class="pill accent" href="assets/uphill.mp4" data-clip="uphill"><svg aria-hidden="true"><use href="#play"/></svg>Watch demos</a>
+  </div>
+  <figure class="lead">
+   <a href="assets/uphill.mp4" data-clip="uphill" aria-label="Play the uphill demonstration">
+    <img src="assets/uphill.jpeg" width="1690" height="612" fetchpriority="high" alt="Six sequential positions of a Unitree G1 walking from a paved path up a grassy slope.">
+    <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+   </a>
+   <figcaption>Unitree G1 walks uphill after losing actuation at the left ankle-roll joint. Six poses from one trial are shown in sequence.</figcaption>
+  </figure>
+ </div>
+
+ <section class="reading" id="abstract">
+  <h2>Abstract</h2>
+  <p>Learning-based humanoid locomotion has enabled agile traversal of challenging terrains but typically assumes intact actuators. Complete loss of joint actuation can severely impair locomotion stability and command tracking, limiting the robot&#x27;s ability to execute reliable locomotion. To address this challenge, we propose BOLT, a modular framework for fault-tolerant perceptive locomotion that integrates depth-based terrain perception with real-time actuator-fault compensation. Built upon a frozen terrain-perceptive policy, BOLT employs a modular library of fault-conditioned feature-wise linear modulation (FiLM) experts, enabling incremental fault adaptation while preserving previously learned capabilities. A shared causal body-state estimator identifies actuator failures from proprioceptive and action-response histories, while a confidence-based identity-latched gate enables selective and smooth compensation without ground-truth fault labels at deployment.</p>
+  <p>In Isaac Lab, BOLT raises flat-ground command success relative to the frozen backbone from 8.3% to 95.8% and traversal success from 16.7% to 54.6% across five terrains, with no false activations in nominal flat-ground trials. We also test transfer to MuJoCo under a right hip yaw failure. In 120 trials spanning all 12 single-joint failures on the physical G1, BOLT achieves 98.3% command success on flat ground and 81.7% traversal success on terrain with 4-cm obstacles.</p>
+ </section>
+ <section id="method" class="wrap ruled">
+  <h2>How BOLT works</h2>
+  <p class="reading">A frozen policy maps depth images and proprioceptive history to joint commands. A recurrent estimator monitors how the robot responds to its commands. Once the same joint failure is confirmed over successive control steps, BOLT holds that identity for the rest of the trial and gradually applies the selected compensation.</p>
+  <figure>
+   <a href="assets/framework.png" class="zoom" target="_blank" rel="noopener" aria-label="Open full-size BOLT architecture diagram"><img loading="lazy" src="assets/framework.png" width="1962" height="1458" alt="BOLT framework with a frozen perceptive policy, a modular FiLM expert bank and a causal GRU for online fault estimation and control."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+   <figcaption>Each FiLM expert adjusts features inside the frozen policy. For left ankle-roll failure, the controller uses the nominal policy directly.</figcaption>
+  </figure>
+ </section>
+ <section class="wrap ruled" id="results">
+  <h2>Real-world experiments</h2>
+  <p class="reading">We deployed the simulation-trained controller on the Unitree G1 at 50 Hz without fine-tuning. During walking, we set one joint’s stiffness, damping and feedforward torque to zero. The controller received no fault labels.</p>
+  <div class="numbers">
+   <div><b>120</b><strong>Hardware trials</strong><span>12 joints across two terrains</span></div>
+   <div><b>98.3%</b><strong>Flat-ground command success</strong><span>59 of 60 trials</span></div>
+   <div><b>81.7%</b><strong>Rough-terrain traversal</strong><span>49 of 60 trials · 4 cm obstacles</span></div>
+  </div>
+  <figure>
+   <a class="zoom" target="_blank" rel="noopener" href="assets/joints.jpg" aria-label="Open full-size photographs of all joint failures"><img loading="lazy" src="assets/joints.jpg" width="1944" height="612" alt="Flat-ground walking with 12 single-joint failures. Columns show hip pitch, hip roll, hip yaw, knee, ankle pitch and ankle roll."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+   <figcaption>Flat-ground trials. The top row shows left-side failures and the bottom row shows right-side failures. Red circles mark the affected joints.</figcaption>
+  </figure>
+  <details class="reading">
+   <summary>Successes by joint and terrain</summary>
+   <table>
+    <thead><tr><th rowspan="2" scope="col">Joint</th><th colspan="2" scope="colgroup">Flat ground</th><th colspan="2" scope="colgroup">4 cm terrain</th></tr><tr><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+    <tbody><tr><th scope="row">Hip Pitch</th><td>5/5</td><td>5/5</td><td>5/5</td><td>5/5</td></tr>
+<tr><th scope="row">Hip Roll</th><td>5/5</td><td>5/5</td><td>5/5</td><td>5/5</td></tr>
+<tr><th scope="row">Hip Yaw</th><td>5/5</td><td>5/5</td><td>3/5</td><td>5/5</td></tr>
+<tr><th scope="row">Knee Pitch</th><td>4/5</td><td>5/5</td><td>2/5</td><td>5/5</td></tr>
+<tr><th scope="row">Ankle Pitch</th><td>5/5</td><td>5/5</td><td>2/5</td><td>2/5</td></tr>
+<tr><th scope="row">Ankle Roll</th><td>5/5</td><td>5/5</td><td>5/5</td><td>5/5</td></tr>
+</tbody>
+    <tfoot><tr><th scope="row">Overall</th><td>29/30</td><td>30/30</td><td>22/30</td><td>27/30</td></tr></tfoot>
+   </table>
+  </details>
+  <h3 id="videos">Outdoor demonstrations</h3>
+  <p class="reading">The slope trials show a left ankle-roll failure. The stair trials show the pretrained backbone with all actuators working. These demonstrations are separate from the 120 scored trials.</p>
+  <div class="clips"><a href="assets/uphill.mp4" data-clip="uphill"><div><img loading="lazy" src="assets/uphill.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Uphill</strong><small>Left ankle-roll failure</small></a>
+<a href="assets/downhill.mp4" data-clip="downhill"><div><img loading="lazy" src="assets/downhill.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Downhill</strong><small>Left ankle-roll failure</small></a>
+<a href="assets/ascent.mp4" data-clip="ascent"><div><img loading="lazy" src="assets/ascent.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Stair ascent</strong><small>Nominal actuation</small></a>
+<a href="assets/descent.mp4" data-clip="descent"><div><img loading="lazy" src="assets/descent.jpeg" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div><strong>Stair descent</strong><small>Nominal actuation</small></a>
+</div>
+ </section>
+ <section class="wrap ruled">
+  <h2>Terrain traversal in simulation</h2>
+  <p class="reading">In Isaac Lab, we tested 12 joint failures on 17 terrain configurations. Each joint–terrain pair includes ten trials with a fault at initialization and ten with a fault during walking. The robot completed the terrain in 38.2% of 4,080 trials with a joint failure and 94.4% of 340 trials with intact actuators.</p>
+  <figure><a class="zoom" href="assets/terrains.jpg" target="_blank" rel="noopener" aria-label="Open the full terrain results"><img loading="lazy" src="assets/terrains.jpg" width="2268" height="1230" alt="Traversal rates for all 12 joint failures on uneven ground, slopes and stairs. Ankle roll retained a broad range of terrain capabilities."><span><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+  <figcaption>Within each group, terrain difficulty increases from left to right. Roughness heights are 4, 6 and 8 cm, slopes are 10°, 15° and 20°, and stair heights are 9, 12, 15 and 18 cm.</figcaption></figure>
+ </section>
+</main>
+<footer><div class="wrap"><span>BOLT &nbsp; / &nbsp; Humanoid Locomotion</span><a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+<dialog id="viewer" aria-labelledby="videoName">
+ <div class="bar"><strong id="videoName"></strong><button id="closeBtn" aria-label="Close video"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <video controls playsinline muted preload="none" aria-label="Unitree G1 demonstration"></video>
+ <div class="choices" role="group" aria-label="Choose a demonstration"></div>
+</dialog>
+</body>
+</html>
